@@ -1,5 +1,3 @@
-# `hwglabr2` recipes
-
 This is a collection of `hwglabr2` analysis recipes. It exemplifies some of the most common analysis you can perform using `hwglabr2`.
 
 Pick an analysis type from the list:
