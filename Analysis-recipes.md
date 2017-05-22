@@ -1,6 +1,7 @@
 This is a collection of `hwglabr2` analysis recipes. It exemplifies some of the most common analysis you can perform using `hwglabr2`.
 
-Pick an analysis type from the list in the side bar.
+Scroll down to find the different recipes or pick one from the list in the right side bar.
+<br><br><br>
 
 ### Signal at meta ORF
 
