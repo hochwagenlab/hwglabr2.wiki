@@ -1,6 +1,6 @@
-[Load ChIP-seq data](#load-chip---seq-data)
+[Load ChIP-seq data](#load-chip-seq-data)
 
-[Signal at meta ORF](#signal-at-meta-ORF)
+[Signal at meta ORF](#signal-at-meta-orf)
 
 [Signal at summits](#signal-at-summits)
 
