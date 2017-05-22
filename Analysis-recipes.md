@@ -49,7 +49,7 @@ WT_Red1 <- import_wiggle(WT_Red1_file, local_copy = TRUE)
 
 ### Signal at meta ORF
 
-There is a dedicated function to collect signal at meta ORF in `hwglabr2`. Here is an example of how to collect wild type signal mapped to "sacCer3" at all ORFs scaled to a constant length:
+There is a dedicated function to collect signal at ORF in `hwglabr2`. It collects signal at all provided ORFs scaled to a constant length. This can then be averaged to yield meta ORF data. Here is an example of how to generate meta ORF data for wild type signal mapped to "sacCer3":
 
 ```
 library(hwglabr2)
