@@ -7,7 +7,12 @@ Scroll down to find the different recipes or pick one from the list in the right
 
 ### Load ChIP-seq data
 
-There are two functions in `hwglabr2` to import input-normalized ChIP-seq data. One imports data from bedGraph files, while the other imports data from 16 wiggle files, one per chromosome. Here is an example of how to import wild type strain signal mapped to "sacCer3":
+There are two functions in `hwglabr2` to import input-normalized ChIP-seq data from different origins:
+
+1. **`import_bedGraph`** imports data from bedGraph files
+1. **`import_wiggle`** imports data from directory containing 16 wiggle files, one per chromosome.
+
+Here is an example of how to import wild type strain signal mapped to "sacCer3":
 
 ```
 library(hwglabr2)
