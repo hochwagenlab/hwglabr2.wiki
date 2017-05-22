@@ -7,7 +7,7 @@ Scroll down to find the different recipes or pick one from the list in the right
 
 ### Load ChIP-seq data
 
-There are two functions in `hwglabr2` to import input-normalized ChIP-seq data from different origins. Here are examples of how to import wild type strain signal mapped to "sacCer3".
+There are two functions in `hwglabr2` to load input-normalized ChIP-seq data from different origins into a `GRanges` object. Here are examples of how to import wild type strain signal mapped to "sacCer3".
 
 1. Import data from a bedGraph file using **`import_bedGraph`**:
 
