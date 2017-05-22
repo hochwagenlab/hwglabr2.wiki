@@ -8,7 +8,7 @@ Pick an analysis type from the list:
 
 [Signal at centromeres](#signal-at-centromeres)
 
-## Signal at meta ORF
+### Signal at meta ORF
 
 There is a dedicated function to collect signal at meta ORF in `hwglabr2`. Here is an example of how to collect wild type signal mapped to "sacCer3" at all ORFs scaled to a constant length:
 
