@@ -29,7 +29,7 @@ WT_Red1_metaORF <- colMeans(WT_Red1_ORFs[, 2:length(WT_Red1_ORFs)]
 ```
 You can also use a loaded GFF file as a `GRanges` object. If you are interested in a specific subset of genes, rather than all genes in the genome, all you need to do is feed a subsetted GFF to the function.
 
-## Signal at summits
+### Signal at summits
 
 Use the general purpose `signal_at_position` function to collect ChIP-seq signal at peak summits. This function will collect signal at intervals defined by the specified extensions around the provided positions (defaults are 1000 bp up and downstream; the extensions can be different).
 
@@ -53,7 +53,7 @@ WT_Red1_at_cens <- signal_at_position(signal_data=WT, positions=centromeres,
                                       write_to_file=FALSE)
 ```
 
-## Signal at centromeres
+### Signal at centromeres
 
 You can use the general purpose `signal_at_position` function to collect ChIP-seq signal at chromosome centromeres. This function will collect signal at intervals defined by the specified extensions around the provided positions (defaults are 1000 bp up and downstream; the extensions can be different).
 
