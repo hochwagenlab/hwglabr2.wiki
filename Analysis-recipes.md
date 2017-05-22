@@ -1,12 +1,6 @@
 This is a collection of `hwglabr2` analysis recipes. It exemplifies some of the most common analysis you can perform using `hwglabr2`.
 
-Pick an analysis type from the list:
-
-[Signal at meta ORF](#signal-at-meta-ORF)
-
-[Signal at summits](#signal-at-summits)
-
-[Signal at centromeres](#signal-at-centromeres)
+Pick an analysis type from the list in the side bar.
 
 ### Signal at meta ORF
 
