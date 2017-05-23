@@ -113,7 +113,7 @@ You can easily compute the average signal and plot the result with the following
 ```
 WT_Red1_summits_avrg <- colMeans(WT_Red1_summits[, 2:length(WT_Red1_summits)], na.rm = T)
 
-plot(x=seq(-999, 1000), y=WT_Red1_summits_avrg,
+plot(x=seq(-1000, 1000), y=WT_Red1_summits_avrg,
      xlab='Distance to summit', ylab='Average signal', type='l')
 ```
 
@@ -155,7 +155,7 @@ You can easily compute the average signal and plot the result with the following
 ```
 WT_Red1_at_cens_avrg <- colMeans(WT_Red1_at_cens[, 2:length(WT_Red1_at_cens)], na.rm = T)
 
-plot(x=seq(-4999, 5000), y=WT_Red1_at_cens_avrg,
+plot(x=seq(-5000, 5000), y=WT_Red1_at_cens_avrg,
      xlab='Distance to centromere midpoint',
      ylab='Average signal', type='l')
 ```
