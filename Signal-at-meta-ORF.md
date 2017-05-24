@@ -26,5 +26,7 @@ plot(x=seq(1, 1000), y=WT_Red1_metaORF, xaxt = "n",
      xlab='Position on meta ORF', ylab='Average signal', type='l')
 axis(1, at=c(250, 750), labels=c('start', 'stop'))
 abline(v = c(250, 750), lty=3)
-You can also use a loaded GFF file as a GRanges object. If you are interested in a specific subset of genes, rather than all genes in the genome, all you need to do is use a subsetted GFF.
 ```
+
+You can also use a loaded GFF file as a GRanges object. If you are interested in a specific subset of genes, rather than all genes in the genome, all you need to do is use a subsetted GFF.
+
