@@ -6,3 +6,4 @@ Pick one of the different recipes from the list below (or the pages list on the 
 * [Signal at meta ORF](https://github.com/hochwagenlab/hwglabr2/wiki/Signal-at-meta-ORF)
 * [Signal at summits](https://github.com/hochwagenlab/hwglabr2/wiki/Signal-at-summits)
 * [Signal at centromeres](https://github.com/hochwagenlab/hwglabr2/wiki/Signal-at-centromeres)
+* [Signal in asymmetric window around ORF start sites](https://github.com/hochwagenlab/hwglabr2/wiki/Signal-in-asymmetric-window-around-ORF-start-sites)
