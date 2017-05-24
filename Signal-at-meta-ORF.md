@@ -1,4 +1,6 @@
-There is a dedicated function to collect signal at ORF in hwglabr2. It collects signal at all provided ORFs scaled to a constant length. This can then be averaged to yield meta ORF data. Here is an example of how to generate meta ORF data for wild type signal mapped to "sacCer3":
+There is a dedicated function to collect signal at ORF in hwglabr2. It collects signal at all provided ORFs scaled to a constant length. This can then be averaged to yield meta ORF data.
+
+Here is an example of how to generate meta ORF data for wild type signal mapped to "sacCer3".
 
 ```
 library(hwglabr2)
