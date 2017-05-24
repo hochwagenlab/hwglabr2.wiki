@@ -1,5 +1,6 @@
 There is a dedicated function to collect signal at ORF in hwglabr2. It collects signal at all provided ORFs scaled to a constant length. This can then be averaged to yield meta ORF data. Here is an example of how to generate meta ORF data for wild type signal mapped to "sacCer3":
 
+```
 library(hwglabr2)
 
 # Load signal track data
@@ -24,3 +25,4 @@ plot(x=seq(1, 1000), y=WT_Red1_metaORF, xaxt = "n",
 axis(1, at=c(250, 750), labels=c('start', 'stop'))
 abline(v = c(250, 750), lty=3)
 You can also use a loaded GFF file as a GRanges object. If you are interested in a specific subset of genes, rather than all genes in the genome, all you need to do is use a subsetted GFF.
+```
