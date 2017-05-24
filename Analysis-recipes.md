@@ -4,9 +4,9 @@ Pick one of the different recipes from the list below or on the right hand side 
 
 * [Load ChIP-seq data](https://github.com/hochwagenlab/hwglabr2/wiki/Load-ChIP-seq-data)
 
-* [Signal at meta ORF](#signal-at-meta-orf)
+* [Signal at meta ORF](https://github.com/hochwagenlab/hwglabr2/wiki/Signal-at-meta-ORF)
 
-* [Signal at summits](#signal-at-summits)
+* [Signal at summits](https://github.com/hochwagenlab/hwglabr2/wiki/Signal-at-summits)
 
 * [Signal at centromeres](https://github.com/hochwagenlab/hwglabr2/wiki/Signal-at-centromeres)
 
