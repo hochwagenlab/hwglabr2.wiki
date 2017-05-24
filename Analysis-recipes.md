@@ -8,7 +8,7 @@ Pick one of the different recipes from the list below or on the right hand side 
 
 * [Signal at summits](#signal-at-summits)
 
-* [Signal at centromeres](#signal-at-centromeres)
+* [Signal at centromeres](https://github.com/hochwagenlab/hwglabr2/wiki/Signal-at-centromeres)
 
 
 
