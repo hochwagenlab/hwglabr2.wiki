@@ -117,7 +117,6 @@ plot(x=seq(-1000, 1000), y=WT_Red1_summits_avrg,
      xlab='Distance to summit', ylab='Average signal', type='l')
 ```
 
-
 ### Signal at centromeres
 
 You can use the general purpose `signal_at_position` function to collect ChIP-seq signal at chromosome centromeres. This function will collect signal at intervals defined by the specified extensions around the provided positions (defaults are 1000 bp up and downstream; the extensions can be different).
