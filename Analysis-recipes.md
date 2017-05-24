@@ -2,5 +2,13 @@ Here you will find a collection of `hwglabr2` analysis recipes. It exemplifies s
 
 Pick one of the different recipes from the list below or on the right hand side bar.
 
+* [Load ChIP-seq data](#load-chip-seq-data)
+
+* [Signal at meta ORF](#signal-at-meta-orf)
+
+* [Signal at summits](#signal-at-summits)
+
+* [Signal at centromeres](#signal-at-centromeres)
+
 
 
