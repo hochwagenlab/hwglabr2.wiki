@@ -2,7 +2,7 @@ Here you will find a collection of `hwglabr2` analysis recipes. It exemplifies s
 
 Pick one of the different recipes from the list below or on the right hand side bar.
 
-* [Load ChIP-seq data](#load-chip-seq-data)
+* [Load ChIP-seq data](https://github.com/hochwagenlab/hwglabr2/wiki/Load-ChIP-seq-data)
 
 * [Signal at meta ORF](#signal-at-meta-orf)
 
