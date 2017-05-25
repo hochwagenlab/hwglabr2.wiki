@@ -38,3 +38,5 @@ plot(x=seq(-999, 1000), y=signal_at_summits_avrg,
      xlab='Distance to summit', ylab='Average signal', type='l')
 
 ```
+
+Be sure to check out function `EnrichedHeatmap` to build heatmaps from the output of `normalizeToMatrix`.
