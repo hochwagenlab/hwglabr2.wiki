@@ -26,7 +26,6 @@ WT_Red1 <- hwglabr2::import_bedGraph(WT_Red1_file)
 You can now use the `normalizeToMatrix` function to collect the signal. The extension is defined as 5000 bp on either side of the centromere midpoint and the window is set to 1 bp, to keep every position in the output.
 
 ```
-# Collect signal
 WT_Red1_at_cens <- EnrichedHeatmap::normalizeToMatrix(WT_Red1, centromeres,
                                                       extend=5000, w=1,
                                                       mean_mode="weighted",
