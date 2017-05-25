@@ -41,3 +41,5 @@ plot(x=seq(-4999, 5000), y=signal_at_cens_avrg,
      xlab='Distance to centromere midpoint',
      ylab='Average signal', type='l')
 ```
+
+Also be sure to check out function `EnrichedHeatmap` to build heatmaps from the output of `normalizeToMatrix`.
