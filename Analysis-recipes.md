@@ -1,9 +1,10 @@
 Here you will find a collection of `hwglabr2` analysis recipes. It exemplifies some of the most common analysis you can perform using `hwglabr2`.
 
-`hwglabr2` aims at providing support for some common analyses, while not reimplementing functionality that can be found on Bioconductor. The two most commonly referred packages from Bioconductor are [`rtraklayer`](http://bioconductor.org/packages/release/bioc/html/rtracklayer.html) and [`EnrichedHeatmap`](http://bioconductor.org/packages/release/bioc/html/EnrichedHeatmap.html). `rtraklayer` is useful for file I/O, while `EnrichedHeatmap` provides functionality to collect signal over specified genomic intervals (and plot heatmaps using the output). At the time of this writing, the Bioconductor version of `EnrichedHeatmap` is missing some bug fixes already provided by the development version. For that reason, installing the development version is recommended:
+`hwglabr2` aims at providing support for some common analyses, while not reimplementing functionality that can be found on Bioconductor. The two most commonly referred packages from Bioconductor are [`rtraklayer`](http://bioconductor.org/packages/release/bioc/html/rtracklayer.html) and [`EnrichedHeatmap`](http://bioconductor.org/packages/release/bioc/html/EnrichedHeatmap.html).
+
+`rtraklayer` is useful for file I/O, while `EnrichedHeatmap` provides functionality to collect signal over specified genomic intervals (and plot heatmaps using the output). At the time of this writing, the Bioconductor version of `EnrichedHeatmap` is missing some bug fixes already provided by the development version. For that reason, installing the development version (from GitHub, NOT Bioconductor) is recommended:
 
 ```
-# Installing from GitHub, NOT Bioconductor
 devtools::install_github("jokergoo/EnrichedHeatmap")
 ```
 
