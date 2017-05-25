@@ -48,3 +48,5 @@ plot(x=seq(-49, 100), y=signal_at_starts_avrg,
 axis(1, at=seq(-50, 100, by=50), labels = c(-500, 0, 500, 1000))
 abline(v=0, lty=3)
 ```
+
+Be sure to check out function `EnrichedHeatmap` to build heatmaps from the output of `normalizeToMatrix`.
