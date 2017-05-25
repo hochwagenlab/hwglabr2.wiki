@@ -8,6 +8,7 @@ centromeres <- hwglabr2::get_chr_coordinates(genome='sacCer3', as_df=FALSE)
 
 # Replace start and end centromere positions by midpoint
 library(GenomicRanges)
+
 midpoint <- floor(width(centromeres) / 2)
 start(centromeres) <- start(centromeres) + midpoint
 end(centromeres) <- start(centromeres)
