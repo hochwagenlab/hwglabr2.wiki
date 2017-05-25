@@ -42,4 +42,4 @@ plot(x=seq(-4999, 5000), y=signal_at_cens_avrg,
      ylab='Average signal', type='l')
 ```
 
-Also be sure to check out function `EnrichedHeatmap` to build heatmaps from the output of `normalizeToMatrix`.
+Be sure to check out function `EnrichedHeatmap` to build heatmaps from the output of `normalizeToMatrix`.
