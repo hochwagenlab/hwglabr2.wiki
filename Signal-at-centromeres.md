@@ -33,8 +33,8 @@ WT_Red1_at_cens <- EnrichedHeatmap::normalizeToMatrix(WT_Red1, centromeres,
                                                       value_column="score")
 ```
 
-This generates a `matrix` with one row per position (each of the 16 centromeres) and one column per coordinate in the 10 kb interval around each position. You can easily compute the average signal and plot the result with the following code.
-  
+This generates a `matrix` with one row per genomic position (each of the 16 centromeres) and one column per coordinate in the 10 kb interval around the positions. You can easily compute the average signal and plot the result with the following code.
+
 ```
 WT_Red1_at_cens_avrg <- colMeans(WT_Red1_at_cens, na.rm = T)
 
