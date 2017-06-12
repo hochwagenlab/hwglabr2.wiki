@@ -30,7 +30,7 @@ You can now compute the average signal at each of the 1000 positions to yield si
 
 ```
 # Calculate average signal to get signal at meta ORF
-signal_at_metaORF <- colMeans(signal_at_ORFs[, 2:length(signal_at_ORFs)], na.rm = TRUE)
+signal_at_metaORF <- colMeans(signal_at_ORFs, na.rm = TRUE)
 ```
 
 The following builds a quick plot to visualize the signal.
