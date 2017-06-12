@@ -43,5 +43,5 @@ axis(1, at=c(250, 750), labels=c('start', 'stop'))
 abline(v = c(250, 750), lty=3)
 ```
 
-You can also use a loaded GFF file as a `GRanges` object, rather than the path to the file. If you are interested in a specific subset of genes, rather than all genes in the genome, you can use a subsetted GFF. You can also get subsets after running `signal_at_orf2`, using the gene IDs included in the output.
+You can also use a loaded GFF file as a `GRanges` object, rather than the path to the file. If you are interested in a specific subset of genes, rather than all genes in the genome, you can use a subsetted GFF as the input.
 
