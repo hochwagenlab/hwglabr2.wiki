@@ -20,7 +20,7 @@ You can now run `signal_at_orf2` function to collect the signal.
 signal_at_ORFs <- hwglabr2::signal_at_orf2(signal_data=signal, gff=gff_file, write_to_file=FALSE)
 ```
 
-This outputs a `data frame` with one row per ORF, one column containing the gene ID, and 1000 columns corresponding to the signal along the collected positions:
+This outputs an `EnrichedHeatmap matrix` with one row per ORF and 1000 columns corresponding to the signal along the collected positions:
 
 * 250 columns for the upstream flank
 * 500 columns for the gene body
