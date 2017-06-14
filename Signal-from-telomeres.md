@@ -1,4 +1,4 @@
-There is a dedicated function to collect signal from telomeres `hwglabr2`. It collects signal from all telomeres inward up to a specified distance.
+There is a dedicated function to collect signal from telomeres in `hwglabr2`. It collects signal from all telomeres inward up to a specified distance.
 
 Here is an example of how you can use it with wild type data mapped to "sacCer3". Start by importing the signal track data, here input-normalized Red1 ChIP-seq signal mapped to the sacCer3 reference genome assembly.
 
