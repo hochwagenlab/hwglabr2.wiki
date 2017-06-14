@@ -10,7 +10,7 @@ signal_file <- paste0('/Volumes/LabShare/HTGenomics/HiSeqOutputs/AveReps_SacCer3
 
 signal <- hwglabr2::import_bedGraph(signal_file)
 ```
-You can now run `signal_from_telomeres2` function to collect the signal. The length to collect defaults to 100 kb.
+You can now run the `signal_from_telomeres2` function to collect the signal. The length to collect defaults to 100 kb.
 
 ```
 # Collect signal
