@@ -21,10 +21,10 @@ signal_at_tels <- hwglabr2::signal_from_telomeres2(signal,
 
 This outputs a data frame with one row per chromosome arm and a variable number of columns:
 
-* `chr` with the chromosome number
-* `arm` with the chromosome arm ("L" or "R")
-* `size_cat` with the chromosome size category ("small" or "large")
-* `t1:tn` corresponding to the signal columns for each position; number depends on the specified collection length (`n = length_to_collect`)
+* `chr` chromosome number
+* `arm` chromosome arm ("L" or "R")
+* `size_cat` chromosome size category ("small" or "large")
+* `t1:tn` signal columns for each position; number depends on the specified collection length (`n = length_to_collect`)
 
 You now have signal at telomeres for all 32 telomeres in the genome. You can average different groups together and plot according to your needs. For example, let's say we want to plot average signal at all small and large chromosome telomeres normalized to the mean genome-wide signal. We would start by getting the signal columns and computing the average signal.
 
