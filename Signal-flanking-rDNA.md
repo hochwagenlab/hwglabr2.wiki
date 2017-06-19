@@ -37,11 +37,13 @@ smaller_than_end <- GenomicRanges::end(bins) <= last_position
 bins <- bins[greater_than_start & smaller_than_end]
 ```
 
-Now we can compute binned average signal over all tiles. We will keep signal data for chr XII only, since `seqlevels` in the signal data must match the bins object's.
+Now we can compute binned average signal over all tiles.
 
 ```
-# Get signal as "RleList"; the signal is stored in the "score" metadata column
+# Keep signal data for chr XII only, since this object's `seqlevels` must match bins'
 signal_flanking_rDNA <- GenomeInfoDb::keepSeqlevels(signal_flanking_rDNA, "chrXII")
+
+# Get signal as "RleList"; the signal is stored in the "score" metadata column
 score <- GenomicRanges::coverage(signal_flanking_rDNA, weight="score")
 
 # Compute average signal per tile
