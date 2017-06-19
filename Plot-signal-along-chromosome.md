@@ -1,0 +1,66 @@
+You can use functionality in the [`GenomicRanges`](https://bioconductor.org/packages/release/bioc/html/GenomicRanges.html) Bioconductor package to collect signal summarized over tiling windows along a chromosome. This can then be easiy plotted for visualization.
+
+Here is, for example, how you would plot wild type signal averaged over 100-bp windows on "sacCer3" chromosome chrIII. You would start by loading the signal track data, in this case input-normalized Red1 ChIP-seq signal mapped to the sacCer3 reference genome assembly.
+
+```
+signal_file <- paste0('/Volumes/LabShare/HTGenomics/HiSeqOutputs/AveReps_SacCer3_MACS2_FE/',
+                      'Red1-wildtype-71-34-199-29-Reps-SacCer3-B3W3-MACS2/',
+                      'Red1-wildtype-71-34-199-29-Reps-SacCer3-2mis_B3W3_MACS2_FE.bdg.gz')
+
+signal <- hwglabr2::import_bedGraph(signal_file)
+```
+
+You would then divide the genome in 100-bp fixed-width windows (100-bp tiling windows). This requires information about the length of the chromosomes to be contained in the `GRanges` object (under `seqinfo` or `seqlengths`). Our loaded object does not contain that information by default, so we need to add it first (`hwglabr2` includes a convenience function to access that information).
+
+```
+# Get "seqlengths"
+genome_info <- hwglabr2::get_chr_coordinates(genome = 'sacCer3')
+
+# Sort sequences and levels to make sure they match
+signal <- sort(GenomeInfoDb::sortSeqlevels(signal))
+genome_info <- GenomeInfoDb::sortSeqlevels(genome_info)
+
+# Add info to signal object
+GenomeInfoDb::seqlengths(signal) <- GenomeInfoDb::seqlengths(genome_info)
+```
+
+We are now ready to build the tiled genome object. If you want to keep all signal points without summarization you just need to set the `tilewidth` argument to `1`. Since we want to plot the signal here, it is useful to "compress" the data by averaging the signal in 100-bp windows (or any other appropriate window size).
+
+```
+# Compute 100-bp tiling windows
+bins <- GenomicRanges::tileGenome(GenomeInfoDb::seqlengths(signal),
+                                  tilewidth=100,
+                                  cut.last.tile.in.chrom=TRUE)
+```
+
+The next step is to compute average signal in each window. We need to get the signal along the genome as an `RleList` object and then average it within each tile.
+
+```
+# Get signal as "RleList"; the signal is stored in the "score" metadata column
+score <- GenomicRanges::coverage(signal, weight="score")
+
+# Compute average signal per tile
+bins <- GenomicRanges::binnedAverage(bins, score, "binned_score")
+```
+
+This generates a `GRanges` object with the 100-bp genome tiles as the intervals and a metadata column named "binned_score" containing the average signal in each interval. Let's keep chrIII and drop all other chromosomes.
+
+```
+# Keep only chrIII
+bins <- GenomeInfoDb::keepSeqlevels(bins, "chrIII")
+```
+
+Bioconductor provides functionality to plot directly from `GRanges` objects, but we can also extract the data as a `data.frame` and plot it using base R.
+
+```
+# Get positions as the midpoints of the intervals
+positions <- bins@ranges@start + floor(bins@ranges@width / 2)
+
+# Make data frame (convert positions to Kb; signal is the binned score)
+df <- data.frame(position=positions / 1000, signal=bins$binned_score)
+
+plot(df, xlab='Position on chrIII (Kb)', ylab='Average signal',
+     type='l')
+```
+
+__Note:__ In this example pltotting chrIII we worked with the complete genome and dropped the remaining chromsomes only at the end, just before extracting the data to a `data.frame`. This works well, because the functions are extremely efficient, but you could also have worked with chrIII only.
