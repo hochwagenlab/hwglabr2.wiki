@@ -11,14 +11,15 @@ signal <- hwglabr2::import_bedGraph(signal_file)
 You can now use the `signal_flanking_rDNA` function to collect the signal. The flank length is 40000 bp on either side of the rDNA (the default value).
 
 ```r
-signal_flanking_rDNA <- hwglabr2::signal_flanking_rDNA(signal, flank_length=40000, genome='sacCer3')
+signal_flanking_rDNA <- hwglabr2::signal_flanking_rDNA(signal, flank_length=40000,
+                                                       genome='sacCer3')
 ```
 
 This generates a `GRanges` object including the "score" metadata column containing the ChIP-seq signal.
 
 We can also plot the signal in the collected regions. In order to do that, we want to unroll any intervals of constant signal present in the data into consecutive width-1 positions. We can do that by building a genome tile series of width 1 bp and then getting the binned average signal over all tiles. Let's start with the genome tiles. They will start at position 1, so we will then drop all positions outside the area we want to plot.
 
-```
+```r
 # Set chromosome length to the last position in the collected data
 # (this will avoid the creation of genome tiles for positions downstream of the rDNA)
 last_position <- tail(GenomicRanges::end(signal_flanking_rDNA), 1)
@@ -39,7 +40,7 @@ bins <- bins[greater_than_start & smaller_than_end]
 
 Now we can compute binned average signal over all tiles.
 
-```
+```r
 # Keep signal data for chr XII only, since this object's `seqlevels` must match bins'
 signal_flanking_rDNA <- GenomeInfoDb::keepSeqlevels(signal_flanking_rDNA, "chrXII")
 
@@ -52,10 +53,11 @@ bins <- GenomicRanges::binnedAverage(bins, score, "binned_score")
 
 Finally, we can put the data in a `data.frame` and plot.
 
-```
+```r
 # Plot
 # Make data frame (convert positions to Kb; signal is the binned score)
-df <- data.frame(position=GenomicRanges::start(bins) / 1000, signal=bins$binned_score)
+df <- data.frame(position=GenomicRanges::start(bins) / 1000,
+                 signal=bins$binned_score)
 
 plot(df, xlab='Position on chrXII (Kb)', ylab='ChIP signal', type='l')
 ```
