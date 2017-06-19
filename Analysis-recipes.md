@@ -8,4 +8,4 @@ This is a collection of `hwglabr2` analysis recipes. It exemplifies some of the 
 devtools::install_github("jokergoo/EnrichedHeatmap")
 ```
 
-Pick a recipe from the list on the right hand side bar for more detail.
+__Pick a recipe from the list on the right hand side bar for more detail.__
