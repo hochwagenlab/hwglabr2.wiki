@@ -1,6 +1,6 @@
 There is a dedicated function in `hwglabr2` to collect signal flanking the rDNA. Here is how you would collect wild type signal mapped to "sacCer3" at 40-kb intervals up and downstream of the rDNA. You would start by loading the signal track data, in this case input-normalized Red1 ChIP-seq signal mapped to the sacCer3 reference genome assembly.
 
-```
+```r
 signal_file <- paste0('/Volumes/LabShare/HTGenomics/HiSeqOutputs/AveReps_SacCer3_MACS2_FE/',
                       'Red1-wildtype-71-34-199-29-Reps-SacCer3-B3W3-MACS2/',
                       'Red1-wildtype-71-34-199-29-Reps-SacCer3-2mis_B3W3_MACS2_FE.bdg.gz')
@@ -10,7 +10,7 @@ signal <- hwglabr2::import_bedGraph(signal_file)
 
 You can now use the `signal_flanking_rDNA` function to collect the signal. The flank length is 40000 bp on either side of the rDNA (the default value).
 
-```
+```r
 signal_flanking_rDNA <- hwglabr2::signal_flanking_rDNA(signal, flank_length=40000, genome='sacCer3')
 ```
 
