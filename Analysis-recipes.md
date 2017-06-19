@@ -9,4 +9,4 @@ devtools::install_github("jokergoo/EnrichedHeatmap")
 ```
 <br/><br/>
 
-__Pick a recipe from the list on the right hand side bar for details on the respective analysis.__
+__Pick a recipe__ from the list on the right hand side bar for details on the analysis.
