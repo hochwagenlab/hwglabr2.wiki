@@ -1,6 +1,6 @@
-You can use functionality in the [`GenomicRanges`](https://bioconductor.org/packages/release/bioc/html/GenomicRanges.html) Bioconductor package to collect signal summarized over tiling windows along a chromosome. This can then be easiy plotted for visualization.
+You can use functionality in the [`GenomicRanges`](https://bioconductor.org/packages/release/bioc/html/GenomicRanges.html) Bioconductor package to collect signal summarized over tiling windows along a chromosome. This can then be easily plotted for visualization. Here is, for example, how you would plot wild type signal averaged over 100-bp windows on "sacCer3" chromosome chrIII.
 
-Here is, for example, how you would plot wild type signal averaged over 100-bp windows on "sacCer3" chromosome chrIII. You would start by loading the signal track data, in this case input-normalized Red1 ChIP-seq signal mapped to the sacCer3 reference genome assembly.
+You would start by loading the signal track data, in this case input-normalized Red1 ChIP-seq signal mapped to the sacCer3 reference genome assembly.
 
 ```
 signal_file <- paste0('/Volumes/LabShare/HTGenomics/HiSeqOutputs/AveReps_SacCer3_MACS2_FE/',
