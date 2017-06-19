@@ -2,7 +2,7 @@ There is a dedicated function to collect signal at ORF in `hwglabr2`. It collect
 
 Here is an example of how to generate meta ORF data for wild type signal mapped to "sacCer3". Start by importing the signal track data, here input-normalized Red1 ChIP-seq signal mapped to the sacCer3 reference genome assembly, and locating the GFF file containing ORF coordinates.
 
-```
+```r
 # Load signal track data
 signal_file <- paste0('/Volumes/LabShare/HTGenomics/HiSeqOutputs/AveReps_SacCer3_MACS2_FE/',
                       'Red1-wildtype-71-34-199-29-Reps-SacCer3-B3W3-MACS2/',
@@ -15,7 +15,7 @@ gff_file <- '/Volumes/LabShare/GenomeSequences/s288C_annotation_R64_modified.gff
 ```
 You can now run `signal_at_orf2` function to collect the signal.
 
-```
+```r
 # Collect signal
 signal_at_ORFs <- hwglabr2::signal_at_orf2(signal_data=signal, gff=gff_file, write_to_file=FALSE)
 ```
@@ -28,14 +28,14 @@ This outputs an `EnrichedHeatmap matrix` with one row per ORF and 1000 columns c
 
 You can now compute the average signal at each of the 1000 positions to yield signal at meta ORF.
 
-```
+```r
 # Calculate average signal to get signal at meta ORF
 signal_at_metaORF <- colMeans(signal_at_ORFs, na.rm = TRUE)
 ```
 
 The following builds a quick plot to visualize the signal.
 
-```
+```r
 # Plot                         
 plot(x=seq(1, 1000), y=signal_at_metaORF, xaxt = "n",
      xlab='Position on meta ORF', ylab='Average signal', type='l')
