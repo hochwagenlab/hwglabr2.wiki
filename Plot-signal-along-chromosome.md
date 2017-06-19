@@ -1,4 +1,6 @@
-You can use functionality in the [`GenomicRanges`](https://bioconductor.org/packages/release/bioc/html/GenomicRanges.html) Bioconductor package to collect signal summarized over tiling windows along a chromosome. This can then be easily plotted for visualization. Here is, for example, how you would plot wild type signal averaged over 100-bp windows on "sacCer3" chromosome chr III.
+A basic use case of ChIP-seq signal analysis is to plot the signal along one or more chosen chromosomes. This is an instance of the __resampling__ problem in digital signal processing: summarize a numeric variable on (here fixed-size) tiling windows.
+
+You can use functionality in the [`GenomicRanges`](https://bioconductor.org/packages/release/bioc/html/GenomicRanges.html) Bioconductor package to resample ChIP-seq signal along a chosen chromosome. This can then be easily plotted for visualization. Here is, for example, how you would plot wild type signal averaged over 100-bp windows on "sacCer3" chromosome chr III.
 
 You would start by loading the signal track data, in this case input-normalized Red1 ChIP-seq signal mapped to the sacCer3 reference genome assembly.
 
@@ -24,7 +26,7 @@ genome_info <- GenomeInfoDb::sortSeqlevels(genome_info)
 GenomeInfoDb::seqlengths(signal) <- GenomeInfoDb::seqlengths(genome_info)
 ```
 
-We are now ready to build the tiled genome object. If you want to keep all signal points without summarization you just need to set the `tilewidth` argument to `1`. Since we want to plot the signal here, it is useful to "compress" the data by averaging the signal in 100-bp windows (or any other appropriate window size).
+We are now ready to build the tiled genome object. Since we want to plot the signal, it is useful to "compress" the data by resampling the signal. Here we are using 100-bp windows. If you wanted to keep all signal points without resampling, you would simply to set the `tilewidth` argument to `1`.
 
 ```
 # Compute 100-bp tiling windows
