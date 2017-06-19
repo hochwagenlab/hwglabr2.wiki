@@ -1,4 +1,4 @@
-You can use functionality in the [`GenomicRanges`](https://bioconductor.org/packages/release/bioc/html/GenomicRanges.html) Bioconductor package to collect signal summarized over tiling windows along a chromosome. This can then be easily plotted for visualization. Here is, for example, how you would plot wild type signal averaged over 100-bp windows on "sacCer3" chromosome chrIII.
+You can use functionality in the [`GenomicRanges`](https://bioconductor.org/packages/release/bioc/html/GenomicRanges.html) Bioconductor package to collect signal summarized over tiling windows along a chromosome. This can then be easily plotted for visualization. Here is, for example, how you would plot wild type signal averaged over 100-bp windows on "sacCer3" chromosome chr III.
 
 You would start by loading the signal track data, in this case input-normalized Red1 ChIP-seq signal mapped to the sacCer3 reference genome assembly.
 
@@ -43,10 +43,10 @@ score <- GenomicRanges::coverage(signal, weight="score")
 bins <- GenomicRanges::binnedAverage(bins, score, "binned_score")
 ```
 
-This generates a `GRanges` object with the 100-bp genome tiles as the intervals and a metadata column named "binned_score" containing the average signal in each interval. Let's keep chrIII and drop all other chromosomes.
+This generates a `GRanges` object with the 100-bp genome tiles as the intervals and a metadata column named "binned_score" containing the average signal in each interval. Let's keep chr III and drop all other chromosomes.
 
 ```
-# Keep only chrIII
+# Keep only chr III
 bins <- GenomeInfoDb::keepSeqlevels(bins, "chrIII")
 ```
 
@@ -63,4 +63,4 @@ plot(df, xlab='Position on chrIII (Kb)', ylab='Average signal',
      type='l')
 ```
 
-__Note:__ In this example pltotting chrIII we worked with the complete genome and dropped the remaining chromsomes only at the end, just before extracting the data to a `data.frame`. This works well, because the functions are extremely efficient, but you could also have worked with chrIII only.
+__Note:__ In this example pltotting chr III we worked with the complete genome and dropped the remaining chromosomes only at the end, just before extracting the data to a `data.frame`. This works well, because the functions are very efficient, but you could also have worked with chr III only from the very beginning.
