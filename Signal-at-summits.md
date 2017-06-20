@@ -2,7 +2,7 @@ You can use the `normalizeToMatrix` function in the [`EnrichedHeatmap`](http://b
 
 Here is how you would collect wild type signal mapped to "sacCer3" at 2 kb intervals centered on all Red1 ChIP-seq peak summits. You would start by getting the required summit coordinates as a `Granges` object. `hwglabr2` includes a convenience function to get the summits of Red1 ChIP-seq peaks in the wild type strain (averages of four replicate experiments).
 
-```
+```r
 summits <- hwglabr2::get_Red1_summits(genome='sacCer3')
 ```
 
