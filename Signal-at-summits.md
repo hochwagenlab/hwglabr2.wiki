@@ -1,12 +1,12 @@
 You can use the `normalizeToMatrix` function in the [`EnrichedHeatmap`](http://bioconductor.org/packages/devel/bioc/html/EnrichedHeatmap.html) Bioconductor package to collect signal at a specified interval around provided positions.
 
-Here is how you would collect wild type signal mapped to "sacCer3" at 2 kb intervals centered on all Red1 ChIP-seq peak summits. You would start by getting the required summit coordinates as a `Granges` object. `hwglabr2` includes a convenience function to get the data.
+Here is how you would collect wild type signal mapped to "sacCer3" at 2 kb intervals centered on all Red1 ChIP-seq peak summits. You would start by getting the required summit coordinates as a `Granges` object. `hwglabr2` includes a convenience function to get the summits of Red1 ChIP-seq peaks in the wild type strain (averages of four replicate experiments).
 
 ```
 summits <- hwglabr2::get_Red1_summits(genome='sacCer3')
 ```
 
-Alternatively, you could also import a `BED` file containing the summit coordinates into a `Granges` object. This example uses the `import.bed` function from the [`rtracklayer`](http://bioconductor.org/packages/release/bioc/html/rtracklayer.html) Bioconductor package. This allows you to use any arbitrary positions you might want to use.
+Alternatively, you could also import a `BED` file containing the summit coordinates into a `Granges` object. This example uses the `import.bed` function from the [`rtracklayer`](http://bioconductor.org/packages/release/bioc/html/rtracklayer.html) Bioconductor package. This allows you to use any arbitrary positions.
 
 ```r
 summits_file <- paste0('/Volumes/LabShare/HTGenomics/HiSeqOutputs/AveReps_SacCer3_MACS2_FE/',
