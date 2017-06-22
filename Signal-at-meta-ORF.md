@@ -65,5 +65,5 @@ p <- ggplot(signal_at_metaORF, aes(Position, Mean)) +
 p <- p + geom_ribbon(aes(ymin = Lower, ymax = Upper), alpha=0.3)
 
 # Add signal line
-p + geom_line(stat = "identity", size = 0.8)
+p + geom_line()
 ```
