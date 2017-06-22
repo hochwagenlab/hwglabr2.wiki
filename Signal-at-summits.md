@@ -35,14 +35,43 @@ signal_at_summits <- EnrichedHeatmap::normalizeToMatrix(signal, summits,
                                                         value_column="score")
 ```
 
-This generates a `matrix` with one row per genomic position (peak summit) and one column per coordinate in the 2-kb interval around the positions. You can easily compute the average signal and plot the result with the following code.
+This generates a `matrix` with one row per genomic position (peak summit) and one column per coordinate in the 2-kb interval around the positions. You can easily compute the average signal using `hwglabr2`'s function `signal_mean_and_ci`.
 
 ```r
-signal_at_summits_avrg <- colMeans(signal_at_summits, na.rm = T)
-
-plot(x=seq(-999, 1000), y=signal_at_summits_avrg,
-     xlab='Distance to summit', ylab='Average signal', type='l')
-
+signal_at_summits_avrg <- hwglabr2::signal_mean_and_ci(signal_at_summits,
+                                                       ci=0.95, rep_bootstrap=1000,
+                                                       na_rm=TRUE)
 ```
+The function call above sets the bootstrap confidence interval to 95% and runs the bootstrap 1000 times (which takes a few minutes to complete). The output is a matrix with 2000 rows (one for each position) and five columns:
+
+* Mean value
+* Lower limit of the bootstrap confidence interval
+* Upper limit of the bootstrap confidence interval
+* Standard deviation
+* Standard error of the mean.
+
+We can now plot the mean curve of the signal along the meta ORF +/- the 95% confidence interval. Here is an example using ggplot2.
+
+```r
+# Make a data frame for ggplot2
+signal_at_summits_avrg <- data.frame(Position=seq(-999, 1000), signal_at_summits_avrg)
+
+# Set up the plot
+library(ggplot2)
+p <- ggplot(signal_at_summits_avrg, aes(Position, Mean)) +
+  labs(title = "Signal at Red1 summits",
+       x = "Distance to summit (bp)", y = "Average Red1\nChIP-seq signal") +
+  geom_vline(xintercept = 0, lty = 3) +
+  scale_x_continuous(breaks = c(-1000, 0, 1000),
+                     labels = c("-1 kb", "summit", "1 kb"))
+
+# Add confidence interval as a ribbon
+p <- p + geom_ribbon(aes(ymin = Lower, ymax = Upper), alpha=0.3)
+
+# Add signal line
+p + geom_line()
+```
+
+[[https://github.com/hochwagenlab/hwglabr2/blob/master/wiki_images/Red1_signal_at_Red1_summits_with_CI.png|alt=plot]]
 
 Be sure to check out function `EnrichedHeatmap` to build heatmaps from the output of `normalizeToMatrix`.
