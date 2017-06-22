@@ -64,4 +64,6 @@ df <- data.frame(position=positions / 1000, signal=bins$binned_score)
 plot(df, xlab='Position on chrIII (Kb)', ylab='Average signal', type='l')
 ```
 
+[[https://github.com/hochwagenlab/hwglabr2/blob/master/wiki_images/Red1_signal_on_chrIII.png|alt=plot]]
+
 __Note:__ In this example, even though we are plotting chr III only, we worked with the complete genome and dropped the remaining chromosomes only at the end (just before extracting the data to a `data.frame`). This works well, because the functions are very efficient, but you could also have worked with chr III only from the very beginning. In particular when you are computing signal in small tiles, which is more computationally expensive, you may want to avoid doing the work for chromosomes you won't actually be using.
