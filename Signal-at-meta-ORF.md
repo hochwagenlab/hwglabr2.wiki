@@ -13,6 +13,8 @@ signal <- hwglabr2::import_bedGraph(signal_file)
 # Locate GFF file
 gff_file <- '/Volumes/LabShare/GenomeSequences/s288C_annotation_R64_modified.gff'
 ```
+You can also use a loaded GFF file as a `GRanges` object, rather than the path to the file. If you are interested in a specific subset of genes, simply use a subsetted GFF containing those genes only as the input.
+
 You can now run `signal_at_orf2` function to collect the signal.
 
 ```r
@@ -22,27 +24,46 @@ signal_at_ORFs <- hwglabr2::signal_at_orf2(signal_data=signal, gff=gff_file,
 ```
 
 This outputs an `EnrichedHeatmap matrix` with one row per ORF and 1000 columns corresponding to the signal along the collected positions:
-
+  
 * 250 columns for the upstream flank
 * 500 columns for the gene body
 * 250 columns for the downstream flank
 
-You can now compute the average signal at each of the 1000 positions to yield signal at meta ORF.
+You can now compute the average signal at each of the 1000 positions to yield signal at meta ORF. You can use `hwglabr2`'s function `signal_mean_and_ci`.
 
 ```r
 # Calculate average signal to get signal at meta ORF
-signal_at_metaORF <- colMeans(signal_at_ORFs, na.rm = TRUE)
+signal_at_metaORF <- hwglabr2::signal_mean_and_ci(signal_data=signal_at_ORFs,
+                                                  ci=0.95, rep_bootstrap=1000,
+                                                  na_rm=TRUE)
 ```
 
-The following builds a quick plot to visualize the signal.
+In this instance, we chose a 95% bootstrap confidence interval and ran the bootstrap 1000 times (which takes a few minutes to complete). The output is a matrix with 1000 rows (one for each position) and five columns:
+
+* Mean value
+* Lower limit of the bootstrap confidence interval
+* Upper limit of the bootstrap confidence interval
+* Standard deviation
+* Standard error of the mean.
+
+We can now plot the mean curve of the signal along the meta ORF +/- the 95% confidence interval. Here is an example using [`ggplot2`](http://ggplot2.tidyverse.org/reference/).
 
 ```r
-# Plot                         
-plot(x=seq(1, 1000), y=signal_at_metaORF, xaxt = "n",
-     xlab='Position on meta ORF', ylab='Average signal', type='l')
-axis(1, at=c(250, 750), labels=c('start', 'stop'))
-abline(v = c(250, 750), lty=3)
+# Make a data frame for ggplot2
+signal_at_metaORF <- data.frame(Position=seq(1, 1000), signal_at_metaORF)
+
+# Set up the plot
+library(ggplot2)
+p <- ggplot(signal_at_metaORF, aes(Position, Mean)) +
+     labs(title = "Signal at meta ORF",
+          x = "Scaled ORF", y = "Red1\nChIP-seq signal") +
+     geom_vline(xintercept = c(250, 750), lty = 3) +
+     scale_x_continuous(breaks = c(0, 250, 750, 1000),
+                        labels = c("", "start", "stop", ""))
+
+# Add confidence interval as a ribbon
+p <- p + geom_ribbon(aes(ymin = Lower, ymax = Upper), alpha=0.3)
+
+# Add signal line
+p + geom_line(stat = "identity", size = 0.8)
 ```
-
-You can also use a loaded GFF file as a `GRanges` object, rather than the path to the file. If you are interested in a specific subset of genes, rather than all genes in the genome, you can use a subsetted GFF as the input.
-
