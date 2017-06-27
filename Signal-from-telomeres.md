@@ -26,6 +26,8 @@ This outputs a data frame with one row per chromosome arm and a variable number 
 * `size_cat` chromosome size category ("small" or "large")
 * `t1:tn` signal columns for each position; number depends on the specified collection length (`n = length_to_collect`)
 
+You can also use parameter `averaging_window` to get average signal at windows of the specified size, which will reduce the resolution and run faster. Here we are using the default, `averaging_window=1`, to get signal at every position.
+
 You now have signal at telomeres for all 32 telomeres in the genome. You can average different groups together and plot according to your needs. For example, let's say we want to plot average signal at all small and large chromosome telomeres normalized to the mean genome-wide signal. We would start by getting the signal columns and computing the average signal.
 
 ```r
