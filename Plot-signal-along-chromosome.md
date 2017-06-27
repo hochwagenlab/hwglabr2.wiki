@@ -26,6 +26,15 @@ genome_info <- GenomeInfoDb::sortSeqlevels(genome_info)
 GenomeInfoDb::seqlengths(signal) <- GenomeInfoDb::seqlengths(genome_info)
 ```
 
+>_Note:_ When running the code above you will likely see a `Warning message` starting with something similar to the following:
+
+```
+Warning message:
+In valid.GenomicRanges.seqinfo(x, suggest.trim = TRUE) :
+  GRanges object contains 282 out-of-bound ranges located on sequences chrI, chrII, ...
+```
+> This is because the `signal` data contains intervals spanning positions higher than the length of the chromosome, likely due to the read extension step in the `MACS2` analysis pipeline. You can safely ignore the warning.
+
 We are now ready to build the tiled genome object. Since we want to plot the signal, it is useful to "compress" the data by resampling the signal. Here we are using 100-bp windows. If you wanted to keep all signal points without resampling, you would simply to set the `tilewidth` argument to `1`.
 
 ```r
