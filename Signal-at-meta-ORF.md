@@ -22,14 +22,36 @@ You can now run `signal_at_orf2` function to collect the signal.
 signal_at_ORFs <- hwglabr2::signal_at_orf2(signal_data=signal, gff=gff_file,
                                            write_to_file=FALSE)
 ```
-
 This outputs an `EnrichedHeatmap matrix` with one row per ORF and 1000 columns corresponding to the signal along the collected positions:
   
 * 250 columns for the upstream flank
 * 500 columns for the gene body
 * 250 columns for the downstream flank
 
-You can now compute the average signal at each of the 1000 positions to yield signal at meta ORF. You can use `hwglabr2`'s function `signal_mean_and_ci`.
+You are now ready to visualize the result. The following are two options to do that:
+
+* Meta ORF line plot together with heatmap of all positions
+* Meta ORF line plot with a bootstrap confidence interval
+
+## Meta ORF and heatmap
+
+The output can be plotted directly using the Bioconductor package `EnrichedHeatmap`.
+
+```r
+library(EnrichedHeatmap)
+
+EnrichedHeatmap(signal_at_ORFs, col = c("white", "red"), name = "Red1 signal",
+                axis_name_rot = 0, column_title = "Signal at meta ORF",
+                top_annotation = HeatmapAnnotation(lines = anno_enriched()),
+                top_annotation_height = unit(2, "cm"))
+```
+
+[[https://github.com/hochwagenlab/hwglabr2/blob/master/wiki_images/Red1_signal_at_meta_ORF_with_heatmap.png|alt=plot]]
+
+
+## Meta ORF line plot with confidence interval
+
+You can compute the average signal at each of the 1000 positions to yield signal at meta ORF and get some measures of the dispersion of the data, including bootstrap confidence intervals, using `hwglabr2`'s function `signal_mean_and_ci`.
 
 ```r
 # Calculate average signal to get signal at meta ORF
