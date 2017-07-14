@@ -60,9 +60,9 @@ This generates a `GRanges` object with the 100-bp genome tiles as the intervals 
 # Keep only chr III
 bins <- GenomeInfoDb::keepSeqlevels(bins, "chrIII")
 ```
->_Note:_ If you see an error message when running the code above, change the command (as suggested in the error message) to
+>_Note:_ If you see an error message when running the code above, change the command (as suggested in the error message) to:
 >
->`bins <- GenomeInfoDb::keepSeqlevels(bins, "chrIII", pruning.mode="coarse")`.
+>`bins <- GenomeInfoDb::keepSeqlevels(bins, "chrIII", pruning.mode="coarse")`
 
 Bioconductor provides functionality to plot directly from `GRanges` objects, but we can also extract the data as a `data.frame` and plot it using base R.
 
