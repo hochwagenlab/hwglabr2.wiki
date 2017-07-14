@@ -33,7 +33,7 @@ You are now ready to visualize the result. The following are two options to do t
 * Meta ORF line plot together with heatmap of all positions
 * Meta ORF line plot with a bootstrap confidence interval
 
-## Meta ORF and heatmap
+### Meta ORF and heatmap
 
 The output can be plotted directly using the Bioconductor package `EnrichedHeatmap`.
 
@@ -46,9 +46,9 @@ EnrichedHeatmap(signal_at_ORFs, col = c("white", "red"), name = "Red1 signal",
                 top_annotation_height = unit(2, "cm"))
 ```
 
-[[https://github.com/hochwagenlab/hwglabr2/blob/master/wiki_images/Red1_signal_at_meta_ORF_with_heatmap.png|alt=heatmap]]
+[[https://github.com/hochwagenlab/hwglabr2/blob/master/wiki_images/Red1_signal_at_Red1_summits_with_heatmap.png|alt=heatmap]]
 
-## Meta ORF line plot with confidence interval
+### Meta ORF line plot with confidence interval
 
 You can compute the average signal at each of the 1000 positions to yield signal at meta ORF and get some measures of the dispersion of the data, including bootstrap confidence intervals, using `hwglabr2`'s function `signal_mean_and_ci`.
 
