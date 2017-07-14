@@ -45,8 +45,7 @@ EnrichedHeatmap(signal_at_ORFs, col = c("white", "red"), name = "Red1 signal",
                 top_annotation = HeatmapAnnotation(lines = anno_enriched()),
                 top_annotation_height = unit(2, "cm"))
 ```
-
-![heatmap](https://github.com/hochwagenlab/hwglabr2/blob/master/wiki_images/Red1_signal_at_meta_ORF_with_heatmap.png)
+![heatmap](hwglabr2/wiki_images/Red1_signal_at_Red1_summits_with_heatmap.png)
 
 ## Meta ORF line plot with confidence interval
 
