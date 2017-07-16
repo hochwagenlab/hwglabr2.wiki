@@ -20,7 +20,7 @@ WT_Red1_file <- paste0('/Volumes/LabShare/HTGenomics/HiSeqOutputs/AveReps_SacCer
 WT_Red1 <- hwglabr2::import_wiggle(WT_Red1_file, local_copy = TRUE)
 ```
 
-3. You can also import data generated from our (now deprecated) ChIP-seq data analysis pipeline using median normalization, from a directory containing 16 wiggle files with **`import_wiggle`**:
+3. You can also import data generated from our (now deprecated) ChIP-seq data analysis pipeline using median normalization. Use **`import_wiggle`** to load data from a directory containing 16 wiggle files:
 
 ```r
 WT_Red1_file <- paste0('/Volumes/LabShare/HTGenomics/HiSeqOutputs/',
