@@ -89,4 +89,4 @@ p <- p + geom_ribbon(aes(ymin = Lower, ymax = Upper), alpha=0.3)
 p + geom_line()
 ```
 
-[[https://github.com/hochwagenlab/hwglabr2/blob/master/wiki_images/Red1_signal_at_meta_ORF_with_CI.png|alt=plot]]
+[[https://github.com/hochwagenlab/hwglabr2/blob/master/wiki_images/Red1_signal_at_meta_ORF_with_CI.png|alt=meta_orf_plot]]
