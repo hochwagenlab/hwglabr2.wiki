@@ -35,13 +35,30 @@ signal_at_summits <- EnrichedHeatmap::normalizeToMatrix(signal, summits,
                                                         value_column="score")
 ```
 
-This generates a `matrix` with one row per genomic position (peak summit) and one column per coordinate in the 2-kb interval around the positions. You can easily compute the average signal using `hwglabr2`'s function `signal_mean_and_ci`.
+This generates a `matrix` with one row per genomic position (peak summit) and one column per coordinate in the 2-kb interval around the positions.
+
+You can now build a heatmap, along with the average data line plot, using the same `EnrichedHeatmap` package.
+
+```
+library(EnrichedHeatmap)
+
+EnrichedHeatmap(signal_at_summits, col = c("white", "red"), name = "Red1 signal",
+                axis_name_rot = 0, axis_name = c("-1 kb", "Summit", "1 kb"),
+                column_title = "Signal at Red1 summits",
+                top_annotation = HeatmapAnnotation(lines = anno_enriched()),
+                top_annotation_height = unit(2, "cm"))
+```
+
+[[https://github.com/hochwagenlab/hwglabr2/blob/master/wiki_images/Red1_signal_at_Red1_summits_with_heatmap.png|alt=heatmap]]
+
+You can also easily make a line plot of the average signal with confidence intervals. You start by computing the average signal using `hwglabr2`'s function `signal_mean_and_ci`.
 
 ```r
 signal_at_summits_avrg <- hwglabr2::signal_mean_and_ci(signal_at_summits,
                                                        ci=0.95, rep_bootstrap=1000,
                                                        na_rm=TRUE)
 ```
+
 The function call above sets the bootstrap confidence interval to 95% and runs the bootstrap 1000 times (which takes a few minutes to complete). The output is a matrix with 2000 rows (one for each position) and five columns:
 
 * Mean value
@@ -73,5 +90,3 @@ p + geom_line()
 ```
 
 [[https://github.com/hochwagenlab/hwglabr2/blob/master/wiki_images/Red1_signal_at_Red1_summits_with_CI.png|alt=plot]]
-
-Be sure to check out function `EnrichedHeatmap` to build heatmaps from the output of `normalizeToMatrix`.
