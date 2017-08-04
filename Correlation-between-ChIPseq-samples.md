@@ -1,4 +1,4 @@
-We can check the similarity between replicates or other samples using the output of the MACS2 analysis of ChIP-seq data. The following is an example adapted from the [recommendations](https://github.com/taoliu/MACS/wiki/Build-Signal-Track) found in the MACS2 documentation. It uses only command line software (mainly some popular UCSC tools). Let's create a folder for the analysis.
+We can check the similarity between replicates or other samples using the output of the MACS2 analysis of ChIP-seq data. The following is an example adapted from the [recipe](https://github.com/taoliu/MACS/wiki/Build-Signal-Track) found in the MACS2 documentation. It uses only command line software (mainly UCSC tools). Let's create a folder for the analysis.
 
 ```bash
 # Create a directory for the analysis
@@ -32,7 +32,7 @@ PWD=$(pwd)
 export PATH=$PATH:$PWD:$PATH
 ```
 
-We are now ready to run the script on the ChIP-seq samples. Let's get two examples and convert them from `bedGraph` to `bigwig` format. We will also need a file with the chromosome lengths (available from the lab's `GenomeSequences` folder)
+Let's get two examples and convert them from `bedGraph` to `bigwig` format. We will also need a file with the chromosome lengths (available from the lab's `GenomeSequences` folder).
 
 ```bash
 cp /Volumes/LabShare/HTGenomics/HiSeqOutputs/AveReps_SK1Yue_MACS2_FE/\
@@ -49,6 +49,7 @@ bdg2bw Red1-wildtype-71-34-199-29-Reps-SK1Yue-PM_B3W3_MACS2_FE.bdg.gz \
 bdg2bw Red1-dot1D-195-16-Reps-SK1Yue-PM_B3W3_MACS2_FE.bdg.gz \
 /Volumes/LabShare/GenomeSequences/SK1_Yue_et_al_2017/chr_len.txt
 ```
+
 ### Compute correlation
 
 This generated the two `bigWig` files. We can finally run `wigCorrelate` to obtain the correlation.
