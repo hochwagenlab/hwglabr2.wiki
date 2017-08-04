@@ -32,7 +32,7 @@ PWD=$(pwd)
 export PATH=$PATH:$PWD:$PATH
 ```
 
-We are now ready to run the script on two ChIP-seq samples. Let's get two examples and convert them from `bedGraph` to `bigwig` format. we will also need a file with the chromosome lengths (available in the lab's `GenomeSequences` folder)
+We are now ready to run the script on the ChIP-seq samples. Let's get two examples and convert them from `bedGraph` to `bigwig` format. We will also need a file with the chromosome lengths (available from the lab's `GenomeSequences` folder)
 
 ```bash
 cp /Volumes/LabShare/HTGenomics/HiSeqOutputs/AveReps_SK1Yue_MACS2_FE/\
