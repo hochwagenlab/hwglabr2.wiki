@@ -54,7 +54,6 @@ This generated the two `bigWig` files. All we need to do now is run `wigCorrelat
 wigCorrelate Red1-wildtype-71-34-199-29-Reps-SK1Yue-PM_B3W3_MACS2_FE.bw.gz \
 Red1-dot1D-195-16-Reps-SK1Yue-PM_B3W3_MACS2_FE.bw.gz
 
-# Output
-Red1-wildtype-71-34-199-29-Reps-SK1Yue-PM_B3W3_MACS2_FE.bw.gz
-Red1-dot1D-195-16-Reps-SK1Yue-PM_B3W3_MACS2_FE.bw.gz	0.887216
+# Red1-wildtype-71-34-199-29-Reps-SK1Yue-PM_B3W3_MACS2_FE.bw.gz
+# Red1-dot1D-195-16-Reps-SK1Yue-PM_B3W3_MACS2_FE.bw.gz	0.887216
 ```
