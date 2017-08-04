@@ -1,7 +1,7 @@
 We can check the similarity between replicates or other samples using the output of the MACS2 analysis of ChIP-seq data. The following is an example adapted from the [recommendations](https://github.com/taoliu/MACS/wiki/Build-Signal-Track) found in the MACS2 documentation. It uses only command line software (mainly some popular UCSC tools). Let's create a folder for the analysis.
 
-```bash
-# create a directory for the analysis
+```shell
+# Create a directory for the analysis
 mkdir Compute_corr
 cd Compute_corr
 ```
