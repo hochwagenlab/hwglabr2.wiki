@@ -6,6 +6,8 @@ mkdir Compute_corr
 cd Compute_corr
 ```
 
+### Convert `bedGraph` to `bigWig`
+
 The first step is to convert the `bedGraph` output files to `bigWig` format. We can use a simple script named [`bdg2bw`](https://gist.github.com/taoliu/2469050) (provided by `MACS2`'s author). `bdg2bw` depends on UCSC tools `bedGraphToBigWig` and `bedClip`, as well as `bedtools`. Later on, we'll also use UCSC's `wigCorrelate`. The following exemplifies the download of all the required tools (`bedtools` is omitted here since it is probably already in your `PATH`; if not, you must install it and add it).
 
 ```bash
@@ -26,6 +28,7 @@ chmod u+x ./*
 PWD=$(pwd)
 export PATH=$PATH:$PWD:$PATH
 ```
+
 We are now ready to run the script on two ChIP-seq samples. Let's get two examples and convert them from `bedGraph` to `bigwig` format. we will also need a file with the chromosome lengths (available in the lab's `GenomeSequences` folder)
 
 ```bash
@@ -43,10 +46,10 @@ bdg2bw Red1-wildtype-71-34-199-29-Reps-SK1Yue-PM_B3W3_MACS2_FE.bdg.gz \
 bdg2bw Red1-dot1D-195-16-Reps-SK1Yue-PM_B3W3_MACS2_FE.bdg.gz \
 /Volumes/LabShare/GenomeSequences/SK1_Yue_et_al_2017/chr_len.txt
 ```
+### Compute correlation
 
 This generated the two `bigWig` files. All we need to do now is run `wigCorrelate`.
 
-# Compute correlation
 ```bash
 wigCorrelate Red1-wildtype-71-34-199-29-Reps-SK1Yue-PM_B3W3_MACS2_FE.bw.gz \
 Red1-dot1D-195-16-Reps-SK1Yue-PM_B3W3_MACS2_FE.bw.gz
