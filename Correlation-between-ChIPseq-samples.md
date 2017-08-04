@@ -8,7 +8,7 @@ cd Compute_corr
 
 ### Convert `bedGraph` to `bigWig`
 
-The first step is to convert the `bedGraph` output files to `bigWig` format. We can use a simple script named [`bdg2bw`](https://gist.github.com/taoliu/2469050) (provided by `MACS2`'s author). `bdg2bw` depends on UCSC tools `bedGraphToBigWig` and `bedClip`, as well as `bedtools`. Later on, we'll also use UCSC's `wigCorrelate`. The following exemplifies the download of all the required tools (for `macOSX`).
+We can use a simple script provided by `MACS2`'s author ([`bdg2bw`](https://gist.github.com/taoliu/2469050)) to convert the `bedGraph` output files to `bigWig` format. `bdg2bw` depends on UCSC tools `bedGraphToBigWig` and `bedClip`, as well as `bedtools`. Later on, we'll also use UCSC's `wigCorrelate`. The following exemplifies the download of all the required tools (for `macOSX`).
 
 > __Note:__ `bedtools` is omitted here since it is probably already in your `PATH`; if not, you must install it and add it.
 
