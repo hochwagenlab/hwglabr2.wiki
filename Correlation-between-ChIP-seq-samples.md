@@ -53,10 +53,8 @@ This generated the two `bigWig` files. All we need to do now is run `wigCorrelat
 ```bash
 wigCorrelate Red1-wildtype-71-34-199-29-Reps-SK1Yue-PM_B3W3_MACS2_FE.bw.gz \
 Red1-dot1D-195-16-Reps-SK1Yue-PM_B3W3_MACS2_FE.bw.gz
-```
 
-This outputs the correlation between the samples:
-
-```
-Red1-wildtype-71-34-199-29-Reps-SK1Yue-PM_B3W3_MACS2_FE.bw.gz	Red1-dot1D-195-16-Reps-SK1Yue-PM_B3W3_MACS2_FE.bw.gz	0.887216
+# Output
+Red1-wildtype-71-34-199-29-Reps-SK1Yue-PM_B3W3_MACS2_FE.bw.gz
+Red1-dot1D-195-16-Reps-SK1Yue-PM_B3W3_MACS2_FE.bw.gz	0.887216
 ```
