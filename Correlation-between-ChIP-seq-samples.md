@@ -8,11 +8,14 @@ cd Compute_corr
 
 ### Convert `bedGraph` to `bigWig`
 
-The first step is to convert the `bedGraph` output files to `bigWig` format. We can use a simple script named [`bdg2bw`](https://gist.github.com/taoliu/2469050) (provided by `MACS2`'s author). `bdg2bw` depends on UCSC tools `bedGraphToBigWig` and `bedClip`, as well as `bedtools`. Later on, we'll also use UCSC's `wigCorrelate`. The following exemplifies the download of all the required tools (`bedtools` is omitted here since it is probably already in your `PATH`; if not, you must install it and add it).
+The first step is to convert the `bedGraph` output files to `bigWig` format. We can use a simple script named [`bdg2bw`](https://gist.github.com/taoliu/2469050) (provided by `MACS2`'s author). `bdg2bw` depends on UCSC tools `bedGraphToBigWig` and `bedClip`, as well as `bedtools`. Later on, we'll also use UCSC's `wigCorrelate`. The following exemplifies the download of all the required tools (for `macOSX`).
+
+> __Note:__ `bedtools` is omitted here since it is probably already in your `PATH`; if not, you must install it and add it.
 
 ```bash
 # Download bdg2bw
-wget https://gist.githubusercontent.com/taoliu/2469050/raw/34476e91ebd3ba9d26345da88fd2a4e7b893deea/bdg2bw --output-document=bdg2bw
+wget https://gist.githubusercontent.com/taoliu/2469050/raw/\
+34476e91ebd3ba9d26345da88fd2a4e7b893deea/bdg2bw --output-document=bdg2bw
 
 # Download tools
 wget http://hgdownload.cse.ucsc.edu/admin/exe/macOSX.x86_64/bedGraphToBigWig
@@ -55,5 +58,6 @@ wigCorrelate Red1-wildtype-71-34-199-29-Reps-SK1Yue-PM_B3W3_MACS2_FE.bw.gz \
 Red1-dot1D-195-16-Reps-SK1Yue-PM_B3W3_MACS2_FE.bw.gz
 
 # Red1-wildtype-71-34-199-29-Reps-SK1Yue-PM_B3W3_MACS2_FE.bw.gz
-# Red1-dot1D-195-16-Reps-SK1Yue-PM_B3W3_MACS2_FE.bw.gz	0.887216
+# Red1-dot1D-195-16-Reps-SK1Yue-PM_B3W3_MACS2_FE.bw.gz
+# 0.887216
 ```
