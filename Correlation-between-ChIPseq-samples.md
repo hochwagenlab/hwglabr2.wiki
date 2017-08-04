@@ -51,7 +51,7 @@ bdg2bw Red1-dot1D-195-16-Reps-SK1Yue-PM_B3W3_MACS2_FE.bdg.gz \
 ```
 ### Compute correlation
 
-This generated the two `bigWig` files. All we need to do now is run `wigCorrelate`.
+This generated the two `bigWig` files. We can finally run `wigCorrelate` to obtain the correlation.
 
 ```bash
 wigCorrelate Red1-wildtype-71-34-199-29-Reps-SK1Yue-PM_B3W3_MACS2_FE.bw.gz \
