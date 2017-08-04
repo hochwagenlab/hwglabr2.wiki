@@ -26,7 +26,7 @@ wget http://hgdownload.cse.ucsc.edu/admin/exe/macOSX.x86_64/wigCorrelate
 We now need to make all the scripts executable. We will also add the folder to the `PATH` temporarily (for the duration of the current session).
 
 ```bash
-chmod u+x ./*
+chmod u+x *
 
 PWD=$(pwd)
 export PATH=$PATH:$PWD:$PATH
