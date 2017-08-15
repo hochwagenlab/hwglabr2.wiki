@@ -1,4 +1,84 @@
-We can check the similarity between replicates or other samples using the output of the MACS2 analysis of ChIP-seq data. The following is an example adapted from the [recipe](https://github.com/taoliu/MACS/wiki/Build-Signal-Track) found in the MACS2 documentation. It uses only command line software (mainly UCSC tools). Let's create a folder for the analysis.
+We can check the similarity between replicates or other samples using the output of the MACS2 analysis of ChIP-seq data. The following are two example ways to do this, one using R Bioconductor packages and a second using only command line software (mainly UCSC tools).
+
+## Bioconductor way
+
+Start by loading the signal track data, in this case input-normalized Red1 ChIP-seq signal for the wild type strain and an example mutant strain.
+
+```r
+wt_signal_file <- paste0('/Volumes/LabShare/HTGenomics/HiSeqOutputs/AveReps_SacCer3_MACS2_FE/',
+                         'Red1-wildtype-71-34-199-29-Reps-SacCer3-B3W3-MACS2/',
+                         'Red1-wildtype-71-34-199-29-Reps-SacCer3-2mis_B3W3_MACS2_FE.bdg.gz')
+
+dot1_signal_file <- paste0('/Volumes/LabShare/HTGenomics/HiSeqOutputs/AveReps_SacCer3_MACS2_FE/',
+                           'Red1-dot1D-195-16-Reps-SacCer3-B3W3-MACS2/',
+                           'Red1-dot1D-195-16-Reps-SacCer3-2mis_B3W3_MACS2_FE.bdg.gz')
+
+wt_signal <- hwglabr2::import_bedGraph(wt_signal_file)
+dot1_signal <- hwglabr2::import_bedGraph(dot1_signal_file)
+```
+
+You would then make an object containing all positions in the genome (1-bp fixed-width windows, commonly referred to as "tiling windows"). This requires information about the length of the chromosomes to be contained in the GRanges object (under `seqinfo` or `seqlengths`). Our loaded object does not contain that information by default, so we need to add it first (hwglabr2 includes a convenience function to access that information).
+
+```r
+# Get "seqlengths"
+genome_info <- hwglabr2::get_chr_coordinates(genome='SK1Yue')
+
+# Sort sequences and levels to make sure they match
+genome_info <- GenomeInfoDb::sortSeqlevels(genome_info)
+
+wt_signal <- sort(GenomeInfoDb::sortSeqlevels(wt_signal))
+dot1_signal <- sort(GenomeInfoDb::sortSeqlevels(dot1_signal))
+
+# Add info to signal object
+GenomeInfoDb::seqlengths(wt_signal) <- GenomeInfoDb::seqlengths(genome_info)
+GenomeInfoDb::seqlengths(dot1_signal) <- GenomeInfoDb::seqlengths(genome_info)
+```
+
+>_Note:_ When running the code above you will likely see a `Warning message` starting with something similar to the following:
+```
+Warning message:
+In valid.GenomicRanges.seqinfo(x, suggest.trim = TRUE) :
+  GRanges object contains 282 out-of-bound ranges located on sequences chrI, chrII, ...
+```
+> This is because the `signal` data contains intervals spanning positions higher than the length of the chromosome, likely due to the read extension step in the `MACS2` analysis pipeline. You can safely ignore the warning.
+
+Now we build the tiled genome object, setting the `tilewidth` argument to `1` in order to keep all positions in the genome.
+
+```r
+# Compute 1-bp tiling windows
+bins <- GenomicRanges::tileGenome(GenomeInfoDb::seqlengths(wt_signal),
+                                  tilewidth=1,
+                                  cut.last.tile.in.chrom=TRUE)
+```
+
+The next step is to get the signal in each window (at each bp position). We need to get the signal along the genome as an `RleList` object and then collect it within each tile.
+
+```r
+# Get signal as "RleList"; the signal is stored in the "score" metadata column
+wt_score <- GenomicRanges::coverage(wt_signal, weight="score")
+dot1_score <- GenomicRanges::coverage(dot1_signal, weight="score")
+
+# Get signal per tile
+wt_bins <- GenomicRanges::binnedAverage(bins, wt_score, "binned_score")
+dot1_bins <- GenomicRanges::binnedAverage(bins, dot1_score, "binned_score")
+```
+
+These objects contain signal at each bp position along the genome. The analysis introduces a `0` value for positions with no input data (regions with no aligned tags). This way, zeros correspond to missing data and should be represented as such in order to compute accurate correlation coefficients.
+
+```r
+# Replace zeros by R's representation of missing data
+wt_bins[wt_bins$binned_score == 0]$binned_score <- NA
+dot1_bins[dot1_bins$binned_score == 0]$binned_score <- NA
+```
+Finally, we can compute the correlation between samples using base R.
+
+```r
+cor(x=wt_bins$binned_score, y=dot1_bins$binned_score, use="complete.obs", method="pearson")
+```
+
+## Command line way
+
+This example uses only command line software (mainly UCSC tools) and is adapted from the [recipe](https://github.com/taoliu/MACS/wiki/Build-Signal-Track) found in the MACS2 documentation. Let's create a folder for the analysis.
 
 ```bash
 # Create a directory for the analysis
