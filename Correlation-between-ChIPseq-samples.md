@@ -63,13 +63,14 @@ wt_bins <- GenomicRanges::binnedAverage(bins, wt_score, "binned_score")
 dot1_bins <- GenomicRanges::binnedAverage(bins, dot1_score, "binned_score")
 ```
 
-These objects contain signal at each bp position along the genome. The analysis introduces a `0` value for positions with no input data (regions with no aligned tags). This way, zeros correspond to missing data and should be represented as such in order to compute accurate correlation coefficients.
+These objects contain signal at each bp position along the genome. Score values of `0` do not necessarily correspond to positions with zero binding of the target protein. They are actually mostly regions with no input data, i.e. regions with no aligned tags due to technical reasons (for example, repetitive sequences with no unambiguous read alignment). This way, zeros are more accurately represented as missing data.
 
 ```r
 # Replace zeros by R's representation of missing data
 wt_bins[wt_bins$binned_score == 0]$binned_score <- NA
 dot1_bins[dot1_bins$binned_score == 0]$binned_score <- NA
 ```
+
 Finally, we can compute the correlation between samples using base R.
 
 ```r
@@ -78,7 +79,7 @@ cor(x=wt_bins$binned_score, y=dot1_bins$binned_score, use="complete.obs", method
 
 ## Command line way
 
-This example uses only command line software (mainly UCSC tools) and is adapted from the [recipe](https://github.com/taoliu/MACS/wiki/Build-Signal-Track) found in the MACS2 documentation. Let's create a folder for the analysis.
+This is an alternative way using only command line software (mainly UCSC tools). It is adapted from the [recipe](https://github.com/taoliu/MACS/wiki/Build-Signal-Track) found in the MACS2 documentation. Let's create a folder for the analysis.
 
 ```bash
 # Create a directory for the analysis
