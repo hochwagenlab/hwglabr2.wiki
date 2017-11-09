@@ -1,6 +1,6 @@
 There is a dedicated function to collect signal at ORF in `hwglabr2`. It collects signal at all provided ORFs scaled to a constant length, flanked by 1/2 of the respective ORF length on either side. This can then be averaged to yield meta ORF data.
 
-Here is an example of how to generate meta ORF data for wild type signal mapped to "sacCer3". Start by importing the signal track data, here input-normalized Red1 ChIP-seq signal mapped to the sacCer3 reference genome assembly, and locating the GFF file containing ORF coordinates.
+Here is an example of how to generate meta ORF data for wild type signal mapped to "sacCer3". Start by importing the signal track data, here input-normalized Red1 ChIP-seq signal mapped to the sacCer3 reference genome assembly, and the GFF data containing ORF coordinates.
 
 ```r
 # Load signal track data
@@ -10,23 +10,22 @@ signal_file <- paste0('/Volumes/LabShare/HTGenomics/HiSeqOutputs/AveReps_SacCer3
 
 signal <- hwglabr2::import_bedGraph(signal_file)
 
-# Locate GFF file
-gff_file <- '/Volumes/LabShare/GenomeSequences/s288C_annotation_R64_modified.gff'
+# Import GFF data using the dedicated package function
+gff <- hwglabr2::get_gff(genome = 'sacCer3')
 ```
-You can also use a loaded GFF file as a `GRanges` object, rather than the path to the file. If you are interested in a specific subset of genes, simply use a subsetted GFF containing those genes only as the input.
+You can also use a path to a GFF file (will be automatically imported) or a loaded GFF file as a `GRanges` object. If you are interested in a specific subset of genes, simply use a subsetted GFF containing those genes only as the input.
 
 You can now run `signal_at_orf2` function to collect the signal. You can control the signal averaging window along the length of the scaled ORFs using the argument `window_size`. The example here runs the default `window_size = 1` (window of 1 bp, i.e. no averaging); increasing `window_size` reduces the output size (by a corresponding factor), as well as the function run time.
 
 ```r
 # Collect signal
-signal_at_ORFs <- hwglabr2::signal_at_orf2(signal_data=signal, gff=gff_file,
-                                           write_to_file=FALSE)
+signal_at_ORFs <- hwglabr2::signal_at_orf2(signal_data=signal, gff=gff, write_to_file=FALSE)
 ```
-This outputs an `EnrichedHeatmap matrix` with one row per ORF and 1000 columns corresponding to the signal along the collected positions:
+This outputs an `EnrichedHeatmap matrix` with one row per ORF and 1000 / `window_size` columns corresponding to the signal along the collected positions:
   
-* 250 columns for the upstream flank
-* 500 columns for the gene body
-* 250 columns for the downstream flank
+* 250 / `window_size` columns for the upstream flank
+* 500 / `window_size` columns for the gene body
+* 250 / `window_size` columns for the downstream flank
 
 You are now ready to visualize the result. The following are two options to do that:
 
