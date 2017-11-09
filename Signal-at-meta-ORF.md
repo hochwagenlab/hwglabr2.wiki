@@ -15,7 +15,7 @@ gff_file <- '/Volumes/LabShare/GenomeSequences/s288C_annotation_R64_modified.gff
 ```
 You can also use a loaded GFF file as a `GRanges` object, rather than the path to the file. If you are interested in a specific subset of genes, simply use a subsetted GFF containing those genes only as the input.
 
-You can now run `signal_at_orf2` function to collect the signal.
+You can now run `signal_at_orf2` function to collect the signal. You can control signal averaging window using the argument `window_size`. The example here runs the default `window_size = 1` (window of 1 bp, i.e. no averaging); increasing `window_size` reduces the output size (by a corresponding factor), as well as the function run time.
 
 ```r
 # Collect signal
