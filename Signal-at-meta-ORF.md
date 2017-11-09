@@ -10,7 +10,7 @@ signal_file <- paste0('/Volumes/LabShare/HTGenomics/HiSeqOutputs/AveReps_SacCer3
 
 signal <- hwglabr2::import_bedGraph(signal_file)
 
-# Import GFF data using the dedicated package function
+# Load GFF data as GRanges object using the dedicated package function
 gff <- hwglabr2::get_gff(genome = 'sacCer3')
 ```
 You can also use a path to a GFF file (will be automatically imported) or a loaded GFF file as a `GRanges` object. If you are interested in a specific subset of genes, simply use a subsetted GFF containing those genes only as the input.
