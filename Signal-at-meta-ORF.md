@@ -19,7 +19,8 @@ You can now run `signal_at_orf2` function to collect the signal. You can control
 
 ```r
 # Collect signal
-signal_at_ORFs <- hwglabr2::signal_at_orf2(signal_data=signal, gff=gff, write_to_file=FALSE)
+signal_at_ORFs <- hwglabr2::signal_at_orf2(signal_data=signal, gff=gff,
+                                           write_to_file=FALSE)
 ```
 This outputs an `EnrichedHeatmap matrix` with one row per ORF and 1000 / `window_size` columns corresponding to the signal along the collected positions:
   
