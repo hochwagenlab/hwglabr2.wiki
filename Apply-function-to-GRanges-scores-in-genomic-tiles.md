@@ -50,7 +50,7 @@ binned_data <- GenomicRanges::binnedAverage(bins, score, "binned_score")
 
 Or we can use `hwglabr2` and apply a different function instead, such as the `sum`, `max`, `min` or any other function that can operate on a numeric vector and output a scalar summary. for this example, let's get the maximum score value in each tile.
 
->_Note:_ While `GenomicRanges::binnedAverage` returns the input `GRanges` object with the new data as the single metadata column, `hwglabr2::binned_function` returns the metadata column data only (as an R vector). We can simply assign it as a metadata column of the input `GRanges` object
+>_Note:_ While `GenomicRanges::binnedAverage` returns the input `GRanges` object with the new data as the single metadata column, `hwglabr2::binned_function` returns the metadata column data only (as an R vector). We can simply assign it as a new metadata column to the input `GRanges` object.
 
 ```r
 # Compute average signal per tile
