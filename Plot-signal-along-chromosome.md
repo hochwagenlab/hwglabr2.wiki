@@ -35,7 +35,9 @@ In valid.GenomicRanges.seqinfo(x, suggest.trim = TRUE) :
 ```
 > This is because the `signal` data contains intervals spanning positions higher than the length of the chromosome, likely due to the read extension step in the `MACS2` analysis pipeline. You can safely ignore the warning.
 
-We are now ready to build the tiled genome object. Since we want to plot the signal, it is useful to "compress" the data by resampling the signal. Here we are using 100-bp windows. If you wanted to keep all signal points without resampling, you would simply to set the `tilewidth` argument to `1`.
+We are now ready to build the tiled genome object. Since we want to plot the signal, it is useful to "compress" the data by resampling the signal. Here we are using 100-bp windows.
+
+>_Note:_ If you wanted to keep all signal points without resampling, you would simply set the `tilewidth` argument to `1`.
 
 ```r
 # Compute 100-bp tiling windows
