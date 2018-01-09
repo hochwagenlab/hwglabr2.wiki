@@ -57,7 +57,7 @@ Or we can use `hwglabr2` and apply a different function instead, such as the `su
 binned_data$maximum_score <- hwglabr2::binned_function(bins, score, max)
 ```
 
-This generates a `GRanges` object with the 100-bp genome tiles as the intervals and a metadata column named "binned_score" containing the average signal in each interval. Just like when using `binnedAverage`, we can drop all unnecessary chromosomes (keep only chr III).
+This generates a `GRanges` object with the 100-bp genome tiles as the intervals and a metadata column named "maximum_score" containing the maximum signal value in each interval. Just like when using `binnedAverage`, we can drop all unnecessary chromosomes (keep only chr III).
 
 ```r
 # Keep only chr III
