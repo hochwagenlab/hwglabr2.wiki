@@ -45,13 +45,13 @@ Now we are ready to apply the summary function. We can use `binnedAverage` to co
 
 ```r
 # Compute average signal per tile
-binned_data <- GenomicRanges::binnedAverage(bins, score, "binned_score")
+binned_data <- GenomicRanges::binnedAverage(bins, score, "average_score")
 
 binned_data
 ```
 ```
 GRanges object with 120721 ranges and 1 metadata column:
-           seqnames           ranges strand |         binned_score
+           seqnames           ranges strand |        average_score
               <Rle>        <IRanges>  <Rle> |            <numeric>
        [1]     chrI       [  1, 100]      * |            0.4320672
        [2]     chrI       [101, 200]      * |            0.4168548
@@ -84,7 +84,7 @@ binned_data
 ```
 ```
 GRanges object with 120721 ranges and 2 metadata columns:
-           seqnames           ranges strand |         binned_score maximum_score
+           seqnames           ranges strand |        average_score maximum_score
               <Rle>        <IRanges>  <Rle> |            <numeric>     <numeric>
        [1]     chrI       [  1, 100]      * |            0.4320672       0.53485
        [2]     chrI       [101, 200]      * |            0.4168548       0.51367
@@ -120,7 +120,7 @@ binned_data
 ```
 ```
 GRanges object with 3167 ranges and 2 metadata columns:
-         seqnames           ranges strand | binned_score maximum_score
+         seqnames           ranges strand |average_score maximum_score
             <Rle>        <IRanges>  <Rle> |    <numeric>     <numeric>
      [1]   chrIII       [  1, 100]      * |    0.4937933       0.77737
      [2]   chrIII       [101, 200]      * |    0.6412532       0.75688
