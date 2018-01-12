@@ -48,7 +48,8 @@ Now we are ready to apply the summary function. We can use `binnedAverage` to co
 binned_data <- GenomicRanges::binnedAverage(bins, score, "binned_score")
 
 binned_data
-
+```
+```
 GRanges object with 120721 ranges and 1 metadata column:
            seqnames           ranges strand |         binned_score
               <Rle>        <IRanges>  <Rle> |            <numeric>
