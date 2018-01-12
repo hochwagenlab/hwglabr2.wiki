@@ -115,9 +115,10 @@ __Note:__ In this example, even though we are plotting chr III only, we worked w
 
 And here's the final output.
 
-```
+```r
 binned_data
-
+```
+```
 GRanges object with 3167 ranges and 2 metadata columns:
          seqnames           ranges strand | binned_score maximum_score
             <Rle>        <IRanges>  <Rle> |    <numeric>     <numeric>
