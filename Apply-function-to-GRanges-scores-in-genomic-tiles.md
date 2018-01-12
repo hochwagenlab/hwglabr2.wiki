@@ -120,19 +120,19 @@ binned_data
 ```
 ```
 GRanges object with 3167 ranges and 2 metadata columns:
-         seqnames           ranges strand |average_score maximum_score
-            <Rle>        <IRanges>  <Rle> |    <numeric>     <numeric>
-     [1]   chrIII       [  1, 100]      * |    0.4937933       0.77737
-     [2]   chrIII       [101, 200]      * |    0.6412532       0.75688
-     [3]   chrIII       [201, 300]      * |    0.6506993       0.68907
-     [4]   chrIII       [301, 400]      * |    0.9903572       1.10689
-     [5]   chrIII       [401, 500]      * |    0.7678127       1.11657
-     ...      ...              ...    ... .          ...           ...
-  [3163]   chrIII [316201, 316300]      * |    0.0879612       0.10442
-  [3164]   chrIII [316301, 316400]      * |    0.0862184       0.35597
-  [3165]   chrIII [316401, 316500]      * |    0.3420911       0.36191
-  [3166]   chrIII [316501, 316600]      * |    0.3875495       0.49599
-  [3167]   chrIII [316601, 316620]      * |     0.175732        0.1768
+         seqnames           ranges strand | average_score maximum_score
+            <Rle>        <IRanges>  <Rle> |     <numeric>     <numeric>
+     [1]   chrIII       [  1, 100]      * |     0.4937933       0.77737
+     [2]   chrIII       [101, 200]      * |     0.6412532       0.75688
+     [3]   chrIII       [201, 300]      * |     0.6506993       0.68907
+     [4]   chrIII       [301, 400]      * |     0.9903572       1.10689
+     [5]   chrIII       [401, 500]      * |     0.7678127       1.11657
+     ...      ...              ...    ... .           ...           ...
+  [3163]   chrIII [316201, 316300]      * |     0.0879612       0.10442
+  [3164]   chrIII [316301, 316400]      * |     0.0862184       0.35597
+  [3165]   chrIII [316401, 316500]      * |     0.3420911       0.36191
+  [3166]   chrIII [316501, 316600]      * |     0.3875495       0.49599
+  [3167]   chrIII [316601, 316620]      * |      0.175732        0.1768
   -------
   seqinfo: 1 sequence from an unspecified genome
 ```
