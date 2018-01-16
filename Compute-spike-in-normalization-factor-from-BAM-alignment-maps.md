@@ -28,7 +28,7 @@ We need to compute the total number of reads mapped to each genome (SK1 and S288
 > _Note:_ If you are working with SAM files, I suggest converting to BAM format first:
 `samtools view -Sb your_file.sam > your_file.bam`
 
-> _Note 2:_ If you used the lab's ChIPseq pipeline for hybrid genomes you already have sorted and indexed BAM files. You can safely skip this step and start at the Samtools `idxstats` step below.
+> _Note 2:_ If you used the lab's ChIP-seq pipeline for hybrid genomes you already have sorted and indexed BAM files. You can safely skip this step and start at the Samtools `idxstats` step below.
 
 ```bash
 for FILE in *.bam
