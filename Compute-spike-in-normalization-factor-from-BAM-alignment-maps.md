@@ -12,8 +12,7 @@ allow semi-quantitative comparison to the reference sample.
 
 The following is an illustration of how to perform the last step: computing the normalization factor.
 
-We will be working with two example samples, a control and a test sample. Both strains were constructed on the SK1 background and the cells were mixed with SK288C spike-in cells (at a proportion of 80%:20%) before ChIP. We will start
-with the BAM alignment maps for the two strains, each with a ChIP and an Input sample.
+We will be working with two example samples, a control and a test sample. Both strains were constructed on the SK1 background and the cells were mixed with SK288C spike-in cells (at a proportion of 80%:20%) before ChIP. We will start with the BAM alignment maps for the two strains, each with a ChIP and an Input sample.
 
 ```bash
 $ ls
@@ -40,7 +39,7 @@ do
 done
 ```
 
-We can use Samtools' `idxstats` to count the number of reads aligned to each chromosome. Here's the `man` description of the tool.
+We can use Samtools' `idxstats` to count the number of reads aligned to each chromosome. Here's the updated list of files.
 
 ```bash
 $ ls
