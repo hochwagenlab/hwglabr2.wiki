@@ -25,10 +25,8 @@ test_input.bam
 
 We need to compute the total number of reads mapped to each genome (SK1 and S288C) in each sample. We will use [Samtools](http://www.htslib.org/) for that, but first we need to sort and index the BAM files. Let's use a `for loop` to save some typing.
 
-> _Note:_ If you are working with SAM files, I suggest converting to BAM format
-> first:
-
-> `samtools view -Sb your_file.sam > your_file.bam`
+> _Note:_ If you are working with SAM files, I suggest converting to BAM format first:
+`samtools view -Sb your_file.sam > your_file.bam`
 
 ```bash
 for FILE in *.bam
